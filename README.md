@@ -1,37 +1,76 @@
-# OWASP Juice Shop: Web Application VAPT
+# Web Application VAPT – OWASP Juice Shop
 
-Ongoing security assessment of a local OWASP Juice Shop instance, a deliberately vulnerable training application.
+## About the Project
 
-**Tools:** Burp Suite Community Edition, web browser, Kali Linux
+This project focuses on performing Vulnerability Assessment and Penetration Testing (VAPT) on OWASP Juice Shop, an intentionally vulnerable web application.
 
-## Findings
+The objective is to understand common web application vulnerabilities, perform practical security testing, analyse application behaviour, and document the findings.
 
-| ID | Finding | OWASP Top 10 (2021) / CWE | Severity | Location |
-|---|---|---|---|---|
-| VAPT-01 | SQL injection (login bypass) | A03 Injection / CWE-89 | Critical | `POST /rest/user/login` |
-| VAPT-02 | DOM-based XSS | A03 Injection / CWE-79 | High | `/#/search?q=` |
+The assessment includes testing for vulnerabilities such as SQL Injection (SQLi) and Cross-Site Scripting (XSS), with further OWASP Top 10 testing as part of the project.
 
-## VAPT-01: SQL injection
+## Objectives
 
-Sending `' OR 1=1--` in the `email` field returned `200 OK` and logged in as `admin@juice-sh.op`.
+- Understand common web application vulnerabilities.
+- Perform security testing on an intentionally vulnerable application.
+- Identify and test SQL Injection and Cross-Site Scripting vulnerabilities.
+- Intercept and analyse HTTP requests and responses.
+- Understand how web application vulnerabilities can affect application security.
+- Document findings and understand possible remediation measures.
 
-![Request and response, token hidden](evidence/01-sqli-request-response.png)
-![Admin login challenge solved](evidence/02-sqli-admin-login.png)
+## Lab Environment
 
-**Fix:** use parameterised queries and validate input on the server.
+| Component | Details |
+|---|---|
+| Testing Platform | Kali Linux |
+| Target Application | OWASP Juice Shop |
+| Interception Tool | Burp Suite |
+| Application URL | `http://127.0.0.1:42000` |
+| Testing Environment | Local virtual machine lab |
 
-## VAPT-02: Cross-site scripting
+## Tools Used
 
-Searching for `<img src=x onerror=alert('XSS-Test')>` ran JavaScript in the browser.
+- **OWASP Juice Shop:** Intentionally vulnerable web application used as the testing target.
+- **Burp Suite:** Intercepting and analysing HTTP requests and responses.
+- **Kali Linux:** Testing environment.
 
-![XSS alert](evidence/03-xss-alert.png)
+## Vulnerabilities Tested
 
-**Fix:** treat search input as text, keep framework sanitisation on and add a Content Security Policy.
+### 1. SQL Injection (SQLi)
 
-## Next steps
+- Tested the login functionality for SQL Injection.
+- Analysed application responses to understand how input handling can affect authentication.
+- Observed behaviour associated with SQL Injection testing.
 
-Testing access control and session management.
+### 2. Cross-Site Scripting (XSS)
+
+- Tested the search functionality for Cross-Site Scripting.
+- Examined how user-controlled input was handled by the application.
+- Tested whether injected script content could execute in the browser.
+
+### Further Testing
+
+Additional OWASP Top 10 vulnerability testing is ongoing.
+
+## Testing Methodology
+
+1. Set up OWASP Juice Shop in a local testing environment.
+2. Identified application functionality and potential input points.
+3. Intercepted HTTP traffic using Burp Suite.
+4. Tested selected inputs for common web vulnerabilities.
+5. Analysed application responses and observed behaviour.
+6. Recorded findings and considered possible remediation measures.
+
+
+## Learning Outcomes
+
+- Practical understanding of web application security testing.
+- Experience analysing HTTP requests and responses.
+- Understanding of SQL Injection and XSS.
+- Familiarity with Burp Suite and OWASP Juice Shop.
+- Understanding of vulnerability assessment and reporting.
 
 ## Disclaimer
 
-All testing was done on my own local lab for learning. Do not test systems without permission.
+This project was conducted for educational purposes in a controlled local lab environment using OWASP Juice Shop, an intentionally vulnerable application.
+
+All testing was performed within the authorised lab environment.
